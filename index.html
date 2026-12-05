@@ -360,7 +360,7 @@ form label{display:block;font-weight:700;margin:14px 0 6px}
 form input,form select,form textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:14px;background:light-dark(#f7fbff,#101d45);color:var(--ink)}
 form textarea{min-height:100px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.ok.err{background:#ffe0e0}.ok{display:none;margin-top:16px;padding:14px;border-radius:14px;background:#d4f5c9;color:#14224f}.ok.on{display:block}
+.ok.err{background:#ffe0e0}.ok.pend{background:#fff3c4}.ok{display:none;margin-top:16px;padding:14px;border-radius:14px;background:#d4f5c9;color:#14224f}.ok.on{display:block}
 .map{margin-top:14px;border-radius:18px;overflow:hidden;border:3px solid var(--line);aspect-ratio:4/3;background:#dfe9f5}.map iframe{width:100%;height:100%;border:0;display:block}
 .contact a{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none;font-weight:700;border-bottom:2px dashed var(--line);overflow-wrap:anywhere}
 .contact a:last-child{border:0}.contact svg{color:var(--pink)}
@@ -433,6 +433,7 @@ form textarea{min-height:100px;resize:vertical}
 <input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div style="margin-top:18px"><button class="btn" type="submit"><svg class="i"><use href="#mail"/></svg><span class="es">Enviar mensaje</span><span class="en">Send message</span></button></div>
 <div class="ok" id="ok" role="status" tabindex="-1"><b class="es">¡Gracias! Su mensaje fue enviado.</b><b class="en">Thank you! Your message was sent.</b> <span class="es">Hilaria se comunicará con usted pronto.</span><span class="en">Hilaria will contact you soon.</span></div>
+<div class="ok pend" id="pend" role="status" tabindex="-1"><b class="es">El formulario se está activando.</b><b class="en">The form is being activated.</b> <span class="es">Su mensaje aún no se pudo entregar. Por favor llame o mande un texto al (224) 321-8455.</span><span class="en">Your message could not be delivered yet. Please call or text (224) 321-8455.</span></div>
 <div class="ok err" id="err" role="alert" tabindex="-1"><b class="es">No se pudo enviar.</b><b class="en">It couldn't be sent.</b> <span class="es">Por favor llame o mande un texto al (224) 321-8455, o escriba a hilaromero123@gmail.com.</span><span class="en">Please call or text (224) 321-8455, or email hilaromero123@gmail.com.</span></div>
 </form>
 <div class="card contact">
@@ -626,16 +627,16 @@ try{localStorage.setItem('hlang',l)}catch(e){}}
 document.getElementById('l-es').onclick=()=>setLang('es');document.getElementById('l-en').onclick=()=>setLang('en');
 try{const s=localStorage.getItem('hlang');if(s)setLang(s)}catch(e){}
 
-const form=document.getElementById('f'),ok=document.getElementById('ok'),err=document.getElementById('err');
+const form=document.getElementById('f'),ok=document.getElementById('ok'),err=document.getElementById('err'),pend=document.getElementById('pend');
 form.addEventListener('submit',async e=>{e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
 if(v('hp'))return;
-const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.style.opacity=.6;ok.classList.remove('on');err.classList.remove('on');
+const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.style.opacity=.6;ok.classList.remove('on');err.classList.remove('on');pend.classList.remove('on');
 const data={"Padre/Madre (Parent)":v('pn'),"Teléfono (Phone)":v('ph'),"Correo (Email)":v('em'),"Niño (Child)":v('cn'),"Edad (Age)":v('ca'),"Fecha de inicio (Start date)":v('sd'),"Interés (Interest)":v('ty'),"Mensaje (Message)":v('ms'),_subject:"Nuevo mensaje del sitio web: "+v('ty')+" – "+v('pn'),_template:"table",_captcha:"false"};
 if(v('em'))data._replyto=v('em');
 try{const r=await fetch('https://formsubmit.co/ajax/hilaromero123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
 const j=await r.json().catch(()=>({}));
-if(r.ok&&String(j.success)!=='false'){form.reset();ok.classList.add('on');ok.focus()}else throw 0}
+if(r.ok&&String(j.success)!=='false'){form.reset();ok.classList.add('on');ok.focus()}else if(/activ/i.test(j.message||'')){pend.classList.add('on');pend.focus()}else throw 0}
 catch(x){err.classList.add('on');err.focus()}
 finally{btn.disabled=false;btn.style.opacity=''}});
 }
