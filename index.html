@@ -62,7 +62,7 @@ header{position:relative;background:linear-gradient(#5db7f5,#a8dbff 70%,#c9ecff)
 :root[data-theme=dark] header{background:linear-gradient(#1b3a8a,#3567c4)}
 header .wrap{display:flex;align-items:center;gap:18px;padding-top:14px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:14px;text-decoration:none;flex:1}
-.logo img{width:118px;height:69px;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 12px #0003}
+.logo img{flex:none;width:121px;height:96px;object-fit:cover;border-radius:16px;border:3px solid #fff;box-shadow:0 4px 12px #0003}
 .logo b{display:block;font:700 clamp(26px,4.5vw,44px)/1 Fredoka,sans-serif;color:var(--blue);-webkit-text-stroke:1px #fff;text-shadow:0 3px 0 #fff}
 .logo span{display:block;font:600 clamp(15px,2.2vw,22px)/1.2 Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 #2b6d1f;letter-spacing:.02em}
 .lang{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 3px 10px #0002;flex:none}
@@ -80,12 +80,12 @@ nav .wrap{padding-block:6px}#nav{display:flex;gap:6px;flex-wrap:wrap}
 .scrim.open{display:block;position:fixed;inset:0;background:#0006;z-index:15}}
 nav a{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;color:#fff;text-decoration:none;font:500 16px Fredoka,sans-serif;white-space:nowrap}
 nav a[aria-current=page]{background:var(--sun);color:#14224f}
-@media(max-width:600px){.logo img{display:none}header .wrap{flex-wrap:wrap}}
+@media(max-width:600px){.logo img{width:83px;height:66px;border-radius:12px}.logo{flex-basis:100%}.lang{margin:0 auto}.sunimg{display:none}header .wrap{flex-wrap:wrap}}
 </style>
 <header>
 <img class="sunimg" src="sun.png" alt="">
 <div class="wrap">
-<a class="logo" href="#inicio"><img src="friends.jpg" alt=""><div><b>Hilaria's</b><span>HOME DAY CARE · <i class="es">Aprender · Jugar · Crecer</i><i class="en">Learn · Play · Grow</i></span></div></a>
+<a class="logo" href="#inicio"><img src="logo.jpg" alt="Hilaria's Home Day Care logo"><div><b>Hilaria's</b><span>HOME DAY CARE · <i class="es">Aprender · Jugar · Crecer</i><i class="en">Learn · Play · Grow</i></span></div></a>
 <div class="lang" role="group" aria-label="Idioma / Language"><button id="l-es" aria-pressed="true">Español</button><button id="l-en" aria-pressed="false">English</button></div>
 </div>
 </header>
@@ -386,7 +386,7 @@ form textarea{min-height:100px;resize:vertical}
 <ol class="steps">
 <li style="--c:#e93f8e"><h3 class="es">Contáctenos</h3><h3 class="en">Contact us</h3><p class="es">Llame, mande un texto al (224) 321-8455 o llene el formulario de abajo.</p><p class="en">Call or text (224) 321-8455, or fill out the form below.</p></li>
 <li style="--c:#1f4fd1"><h3 class="es">Visítenos</h3><h3 class="en">Come visit</h3><p class="es">Conozca a Hilaria, vea nuestro hogar y haga todas sus preguntas.</p><p class="en">Meet Hilaria, see our home and ask all your questions.</p></li>
-<li style="--c:#d9690f"><h3 class="es">Llene los papeles</h3><h3 class="en">Complete paperwork</h3><p class="es">Entregue los formularios de inscripción y los documentos de su hijo.</p><p class="en">Turn in the enrollment forms and your child's documents.</p><p style="margin-top:8px"><a href="forms/Hilaria-Enrollment-Form.pdf" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800"><span class="es">📄 Descargar formulario</span><span class="en">📄 Download form</span></a></p></li>
+<li style="--c:#d9690f"><h3 class="es">Llene los papeles</h3><h3 class="en">Complete paperwork</h3><p class="es">Entregue los formularios de inscripción y los documentos de su hijo.</p><p class="en">Turn in the enrollment forms and your child's documents.</p><p style="margin-top:8px"><a href="forms/Hilaria-Enrollment-Form.pdf" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800"><span class="es">📄 Descargar formulario</span><span class="en">📄 Download form (Spanish/English)</span></a><br><a class="en" href="forms/Hilaria-Enrollment-Form-English.pdf" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800">📄 English only</a></p></li>
 <li style="--c:#46a832"><h3 class="es">¡Primer día!</h3><h3 class="en">First day!</h3><p class="es">Su hijo llega listo para aprender, jugar y hacer nuevos amigos.</p><p class="en">Your child arrives ready to learn, play and make new friends.</p></li>
 </ol>
 <div class="card ccapcard"><div class="ccap-ic">$</div><div>
@@ -404,7 +404,7 @@ form textarea{min-height:100px;resize:vertical}
 <div class="card docs">
 <div><h3 class="es">Documentos para traer</h3><h3 class="en">Documents to bring</h3><p class="note" style="margin:0"><span class="es">El examen de salud debe tener fecha de no más de 6 meses antes de la inscripción. Hilaria le confirmará lo que necesita.</span><span class="en">The health exam must be dated no more than 6 months before enrollment. Hilaria will confirm what you need.</span></p></div>
 <ul>
-<li><a href="forms/Hilaria-Enrollment-Form.pdf" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800"><span class="es">Formulario de inscripción de Hilaria (PDF para imprimir)</span><span class="en">Hilaria's enrollment form (printable PDF)</span></a></li>
+<li><span class="es">Formulario de inscripción de Hilaria:</span><span class="en">Hilaria's enrollment form:</span> <a href="forms/Hilaria-Enrollment-Form.pdf" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800">Español/English (PDF)</a> · <a href="forms/Hilaria-Enrollment-Form-English.pdf" target="_blank" rel="noopener" style="color:var(--blue);font-weight:800">English only (PDF)</a></li>
 <li><span class="es">Certificado de Examen de Salud Infantil (CFS 600), con vacunas</span><span class="en">Certificate of Child Health Examination (CFS 600), with immunizations</span></li>
 <li><span class="es">Copia certificada del acta de nacimiento</span><span class="en">Certified copy of birth certificate</span></li>
 <li><span class="es">Contactos de emergencia</span><span class="en">Emergency contacts</span></li>
@@ -525,7 +525,7 @@ footer h4{margin:0 0 6px;font:700 18px Fredoka,sans-serif;color:#fff6c2}.fsmall{
 @media(max-width:700px){.call{display:grid}}
 </style>
 <footer><div class="wrap">
-<div><b>Hilaria's Home Day Care</b><span class="es">Aprender · Jugar · Crecer</span><span class="en">Learn · Play · Grow</span>
+<div><img src="logo.jpg" alt="" style="width:120px;border-radius:12px;border:3px solid #fff;display:block;margin-bottom:8px"><b>Hilaria's Home Day Care</b><span class="es">Aprender · Jugar · Crecer</span><span class="en">Learn · Play · Grow</span>
 <p class="fsmall"><span class="es">Group Day Care Home con licencia de DCFS</span><span class="en">DCFS Licensed Group Day Care Home</span></p></div>
 <div><h4 class="es">Páginas</h4><h4 class="en">Pages</h4>
 <a href="#inicio"><span class="es">Inicio</span><span class="en">Home</span></a>
@@ -556,7 +556,7 @@ const svcHTML=svc.map(s=>`<div class="card feat"><span class="ic" style="backgro
 document.getElementById('svc').innerHTML=svcHTML;document.getElementById('svc2').innerHTML=svcHTML;
 
 // GALLERY: to add real photos, upload the file and add a line: ["file.jpg","Spanish caption","English caption"]
-const photos=[["kids.jpg","¡Nuestros amiguitos!","Our little friends!"],["outdoor.svg","Juego al aire libre","Outdoor play"],["storytime.svg","Hora del cuento","Story time"],["crafts.svg","Manualidades","Arts & crafts"],["meals.svg","Hora de comer","Meal time"],["music.svg","Música y baile","Music & dance"],["nap.svg","Hora de la siesta","Nap time"],["friends.jpg","Bienvenidos a casa","Welcome home"]];
+const photos=[["kids.jpg","¡Nuestros amiguitos!","Our little friends!"],["outdoor.svg","Juego al aire libre","Outdoor play"],["storytime.svg","Hora del cuento","Story time"],["crafts.svg","Manualidades","Arts & crafts"],["meals.svg","Hora de comer","Meal time"],["music.svg","Música y baile","Music & dance"],["nap.svg","Hora de la siesta","Nap time"],["logo.jpg","Bienvenidos a casa","Welcome home"]];
 const track=document.getElementById('track'),dots=document.getElementById('dots'),thumbs=document.getElementById('thumbs');
 const cap=p=>`<span class="es">${p[1]}</span><span class="en">${p[2]}</span>`;
 track.innerHTML=photos.map((p,i)=>`<figure class="slide"><button data-i="${i}" aria-label="${p[2]}"><img src="${p[0]}" alt="${p[2]}" loading="lazy"></button><figcaption>${cap(p)}</figcaption></figure>`).join('');
