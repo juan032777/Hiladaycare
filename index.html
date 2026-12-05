@@ -47,6 +47,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 <symbol id="form" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10l1.5 1.5 2.5-3M14 10h2M8.5 16l1.5 1.5 2.5-3M14 16h2"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
 <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
 <symbol id="food" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1-4 4-4 8h4"/></symbol>
 <symbol id="apple" viewBox="0 0 24 24"><path d="M12 7c-2-1.5-7-1-7 5s4 9 7 8c3 1 7-2 7-8s-5-6.5-7-5zM12 7c0-2 1-4 3-4"/></symbol>
@@ -159,6 +160,7 @@ main{min-height:60vh}
 <div class="card contact"><h3 class="es">Contáctenos</h3><h3 class="en">Contact Us</h3>
 <a href="tel:+12243218455"><svg class="i"><use href="#phone"/></svg>(224) 321-8455</a>
 <a href="mailto:hilaromero123@gmail.com"><svg class="i"><use href="#mail"/></svg>hilaromero123@gmail.com</a>
+<a href="https://www.facebook.com/profile.php?id=61567777197126" target="_blank" rel="noopener"><svg class="i"><use href="#fb"/></svg><span class="es">Síganos en Facebook</span><span class="en">Follow us on Facebook</span></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=1602+Williams+Ave+Round+Lake+Beach+IL" target="_blank" rel="noopener"><svg class="i"><use href="#pin"/></svg>1602 Williams Ave, Round Lake Beach, IL</a>
 <a href="#inscripcion"><svg class="i"><use href="#clock"/></svg><span class="es">Lun–Vie · 5:00 AM – 4:30 PM</span><span class="en">Mon–Fri · 5:00 AM – 4:30 PM</span></a></div>
 </div>
@@ -346,15 +348,15 @@ form label{display:block;font-weight:700;margin:14px 0 6px}
 form input,form select,form textarea{width:100%;min-height:48px;padding:10px 14px;font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:14px;background:light-dark(#f7fbff,#101d45);color:var(--ink)}
 form textarea{min-height:100px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-.ok{display:none;margin-top:16px;padding:14px;border-radius:14px;background:#d4f5c9;color:#14224f}.ok.on{display:block}
+.ok.err{background:#ffe0e0}.ok{display:none;margin-top:16px;padding:14px;border-radius:14px;background:#d4f5c9;color:#14224f}.ok.on{display:block}
 .contact a{display:flex;align-items:center;gap:12px;padding:12px 0;text-decoration:none;font-weight:700;border-bottom:2px dashed var(--line);overflow-wrap:anywhere}
 .contact a:last-child{border:0}.contact svg{color:var(--pink)}
 @media(max-width:760px){.enr{grid-template-columns:1fr}}@media(max-width:460px){.row{grid-template-columns:1fr}}
 </style>
 <section class="page wrap" id="p-inscripcion" data-p="inscripcion">
 <div class="ph"><h2 class="es">Inscripción y Contacto</h2><h2 class="en">Enrollment &amp; Contact</h2>
-<p class="es">Llene el formulario y se abrirá un correo listo para enviar a Hilaria. También puede llamar o enviar un mensaje.</p>
-<p class="en">Fill out the form and an email ready to send to Hilaria will open. You can also call or text.</p></div>
+<p class="es">Llene el formulario y su mensaje le llegará directamente a Hilaria. También puede llamar o mandar un texto.</p>
+<p class="en">Fill out the form and your message goes straight to Hilaria. You can also call or text.</p></div>
 <style>
 .steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:st}
 .steps li{counter-increment:st;position:relative;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:46px 18px 18px;text-align:center}
@@ -403,15 +405,19 @@ form textarea{min-height:100px;resize:vertical}
 <div><label for="sd"><span class="es">Fecha de inicio</span><span class="en">Start date</span></label><input id="sd" type="date"></div>
 <div><label for="ty"><span class="es">Me interesa</span><span class="en">I'm interested in</span></label><select id="ty"><option value="Inscripción / Enrollment" data-es="Inscripción" data-en="Enrollment">Inscripción</option><option value="Información / Info" data-es="Información" data-en="Information">Información</option><option value="Visita / Visit" data-es="Visita" data-en="Visit">Visita</option></select></div>
 </div>
+<label for="em"><span class="es">Correo electrónico</span><span class="en">Email</span></label><input id="em" type="email" autocomplete="email">
 <label for="ms"><span class="es">Mensaje</span><span class="en">Message</span></label><textarea id="ms"></textarea>
-<div style="margin-top:18px"><button class="btn" type="submit"><svg class="i"><use href="#mail"/></svg><span class="es">Preparar Correo</span><span class="en">Prepare Email</span></button></div>
-<div class="ok" id="ok" role="status"><span class="es">Su aplicación de correo debería abrirse con el mensaje. Si no se abre, escriba a hilaromero123@gmail.com o llame al (224) 321-8455.</span><span class="en">Your email app should open with the message. If it doesn't, write to hilaromero123@gmail.com or call (224) 321-8455.</span></div>
+<input type="text" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<div style="margin-top:18px"><button class="btn" type="submit"><svg class="i"><use href="#mail"/></svg><span class="es">Enviar</span><span class="en">Send</span></button></div>
+<div class="ok" id="ok" role="status" tabindex="-1"><b class="es">¡Gracias! Su mensaje fue enviado.</b><b class="en">Thank you! Your message was sent.</b> <span class="es">Hilaria se comunicará con usted pronto.</span><span class="en">Hilaria will contact you soon.</span></div>
+<div class="ok err" id="err" role="alert" tabindex="-1"><b class="es">No se pudo enviar.</b><b class="en">It couldn't be sent.</b> <span class="es">Por favor llame o mande un texto al (224) 321-8455, o escriba a hilaromero123@gmail.com.</span><span class="en">Please call or text (224) 321-8455, or email hilaromero123@gmail.com.</span></div>
 </form>
 <div class="card contact">
 <h3 class="es">Contáctenos</h3><h3 class="en">Contact Us</h3>
 <a href="tel:+12243218455"><svg class="i"><use href="#phone"/></svg>(224) 321-8455</a>
 <a href="sms:+12243218455"><svg class="i"><use href="#mail"/></svg><span class="es">Mandar mensaje de texto</span><span class="en">Send a text</span></a>
 <a href="mailto:hilaromero123@gmail.com"><svg class="i"><use href="#mail"/></svg>hilaromero123@gmail.com</a>
+<a href="https://www.facebook.com/profile.php?id=61567777197126" target="_blank" rel="noopener"><svg class="i"><use href="#fb"/></svg><span class="es">Síganos en Facebook</span><span class="en">Follow us on Facebook</span></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=1602+Williams+Ave+Round+Lake+Beach+IL" target="_blank" rel="noopener"><svg class="i"><use href="#pin"/></svg>1602 Williams Ave, Round Lake Beach, IL</a>
 </div>
 </div>
@@ -508,7 +514,7 @@ footer h4{margin:0 0 6px;font:700 18px Fredoka,sans-serif;color:#fff6c2}.fsmall{
 <a href="#inscripcion"><span class="es">Inscripción y Contacto</span><span class="en">Enrollment &amp; Contact</span></a>
 <a href="#resenas"><span class="es">Reseñas de Padres</span><span class="en">Parent Reviews</span></a></div>
 <div><h4 class="es">Contacto</h4><h4 class="en">Contact</h4>
-<a href="tel:+12243218455">(224) 321-8455</a><a href="mailto:hilaromero123@gmail.com">hilaromero123@gmail.com</a>
+<a href="tel:+12243218455">(224) 321-8455</a><a href="mailto:hilaromero123@gmail.com">hilaromero123@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61567777197126" target="_blank" rel="noopener">Facebook</a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=1602+Williams+Ave+Round+Lake+Beach+IL" target="_blank" rel="noopener">1602 Williams Ave<br>Round Lake Beach, IL</a></div>
 <div><h4 class="es">Horario</h4><h4 class="en">Hours</h4><span class="es">Lunes a Viernes</span><span class="en">Monday to Friday</span><br>5:00 AM – 4:30 PM</div>
 </div>
@@ -595,11 +601,18 @@ try{localStorage.setItem('hlang',l)}catch(e){}}
 document.getElementById('l-es').onclick=()=>setLang('es');document.getElementById('l-en').onclick=()=>setLang('en');
 try{const s=localStorage.getItem('hlang');if(s)setLang(s)}catch(e){}
 
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+const form=document.getElementById('f'),ok=document.getElementById('ok'),err=document.getElementById('err');
+form.addEventListener('submit',async e=>{e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
-const body=`Padre/Madre (Parent): ${v('pn')}\nTeléfono (Phone): ${v('ph')}\nNiño (Child): ${v('cn')}\nEdad (Age): ${v('ca')}\nFecha de inicio (Start date): ${v('sd')}\nInterés (Interest): ${v('ty')}\n\n${v('ms')}`;
-location.href='mailto:hilaromero123@gmail.com?subject='+encodeURIComponent(v('ty')+' – '+v('pn'))+'&body='+encodeURIComponent(body);
-document.getElementById('ok').classList.add('on')});
+if(v('hp'))return;
+const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.style.opacity=.6;ok.classList.remove('on');err.classList.remove('on');
+const data={"Padre/Madre (Parent)":v('pn'),"Teléfono (Phone)":v('ph'),"Correo (Email)":v('em'),"Niño (Child)":v('cn'),"Edad (Age)":v('ca'),"Fecha de inicio (Start date)":v('sd'),"Interés (Interest)":v('ty'),"Mensaje (Message)":v('ms'),_subject:"Nuevo mensaje del sitio web: "+v('ty')+" – "+v('pn'),_template:"table",_captcha:"false"};
+if(v('em'))data._replyto=v('em');
+try{const r=await fetch('https://formsubmit.co/ajax/hilaromero123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+const j=await r.json().catch(()=>({}));
+if(r.ok&&String(j.success)!=='false'){form.reset();ok.classList.add('on');ok.focus()}else throw 0}
+catch(x){err.classList.add('on');err.focus()}
+finally{btn.disabled=false;btn.style.opacity=''}});
 }
 </script>
 </body>
