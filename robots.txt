@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hilariahomedaycare.com/sitemap.xml
