@@ -118,6 +118,11 @@ main{min-height:60vh}
 .hero h1{color:var(--deep)}:root[data-theme=dark] .hero h1{color:#fff}
 .hero h1 u{text-decoration:none;background:linear-gradient(transparent 78%,#ff8fc0 78% 90%,transparent 90%)}
 .hero p{font-size:19px;color:var(--soft);margin:0 0 22px}
+.peek{display:block;margin:22px 0;padding:18px;background:#fff;border-radius:26px;box-shadow:0 8px 22px #14224f1a;color:inherit;text-decoration:none}
+.peek-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}.peek-h h2{margin:0}.peek-h .go{color:#e93f8e;font-weight:800}
+.peek-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.peek figure{margin:0}.peek img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block}.peek figcaption{text-align:center;font-weight:700;font-size:.9rem;margin-top:6px}
+@media(min-width:900px){.peek img{aspect-ratio:1/1}}
+@media(max-width:560px){.peek-row{gap:8px}.peek figcaption{font-size:.75rem}}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .fact{background:var(--c);color:#fff;border-radius:22px;padding:18px 10px;text-align:center;border:4px solid #fff;box-shadow:0 8px 18px #14224f22;display:flex;flex-direction:column;justify-content:center;min-height:118px}
 .fact b{font:700 clamp(26px,4vw,36px)/1 Fredoka,sans-serif;white-space:nowrap}
@@ -161,6 +166,7 @@ main{min-height:60vh}
 <p class="es">25 años de experiencia · Group Day Care Home con licencia de DCFS · Certificada en CPR. Madre de tres y abuela de cinco, Hilaria cuida a cada niño como si fuera suyo.</p>
 <p class="en">25 years of experience · DCFS Licensed Group Day Care Home · CPR trained. A mother of three and grandmother of five, Hilaria cares for every child as if they were her own.</p>
 <span class="btn green"><span class="es">Sobre Nosotros</span><span class="en">About Us</span></span></div></a>
+<a class="peek" href="#galeria"><div class="peek-h"><h2 class="es">Un vistazo adentro</h2><h2 class="en">Take a peek inside</h2><span class="go es">Ver todas las fotos →</span><span class="go en">See all photos →</span></div><div class="peek-row"><figure><img src="photos/salon-principal.jpg" alt="Our main classroom" loading="lazy"><figcaption><span class="es">Salón principal</span><span class="en">Main classroom</span></figcaption></figure><figure><img src="photos/salon-de-aprendizaje.jpg" alt="Learning room" loading="lazy"><figcaption><span class="es">Salón de aprendizaje</span><span class="en">Learning room</span></figcaption></figure><figure><img src="photos/cuarto-de-bebes.jpg" alt="Baby's room" loading="lazy"><figcaption><span class="es">Cuarto de bebés</span><span class="en">Baby's room</span></figcaption></figure></div></a>
 <div class="tiles">
 <a class="tile" href="#nosotros" style="--c:#1f4fd1;background:#cfe6ff"><span class="ic"><svg class="i"><use href="#heart"/></svg></span><h3 class="es">Sobre Nosotros</h3><h3 class="en">About Us</h3><p class="es">Conozca a Hilaria y 25 años de cuidado con amor.</p><p class="en">Meet Hilaria and 25 years of loving care.</p><span class="go es">Más Información</span><span class="go en">Learn More</span></a>
 <a class="tile" href="#programa" style="--c:#1f4fd1;background:#dbe4ff"><span class="ic"><svg class="i"><use href="#book"/></svg></span><h3 class="es">Nuestro Programa</h3><h3 class="en">Our Program</h3><p class="es">Matemáticas, lectura, cuentos y proyectos por edad.</p><p class="en">Math, reading, stories and projects by age.</p><span class="go es">Ver Programa</span><span class="go en">See Program</span></a>
