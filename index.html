@@ -239,7 +239,7 @@ main{min-height:60vh}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;margin:0;position:relative;border-radius:26px;overflow:hidden;background:var(--card);border:4px solid #fff;box-shadow:0 8px 22px #14224f22}
 .slide button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.slide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.slide img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .slide figcaption{position:absolute;left:12px;bottom:12px;padding:6px 14px;border-radius:999px;background:#fffffff0;color:#14224f;font:600 17px Fredoka,sans-serif}
 .arr{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--blue);box-shadow:0 4px 12px #0003;cursor:pointer;display:grid;place-items:center;z-index:2}
 .arr.l{left:10px}.arr.r{right:10px}
@@ -248,13 +248,13 @@ main{min-height:60vh}
 .dots button[aria-current=true]{background:var(--pink);width:30px;border-radius:8px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:16px}
 .thumbs button{padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;cursor:pointer;background:none}
-.thumbs button[aria-current=true]{border-color:var(--pink)}.thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.thumbs button[aria-current=true]{border-color:var(--pink)}.thumbs img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .lb{position:fixed;inset:0;z-index:30;background:#0b1433ee;display:none;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .lb.on{display:flex}.lb img{max-width:100%;max-height:78vh;border-radius:18px;background:#fff}
 .lb p{color:#fff;font:600 20px Fredoka,sans-serif;margin:12px 0 0;text-align:center}
 .lb .x{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#14224f;font:700 26px Fredoka;cursor:pointer}
 .lb .arr{top:50%}
-@media(min-width:900px){.slide{flex-basis:calc(50% - 7px)}}
+@media(min-width:900px){.slide{flex-basis:calc(33.333% - 10px)}}
 </style>
 <section class="page wrap" id="p-programa" data-p="programa">
 <style>
@@ -345,7 +345,7 @@ main{min-height:60vh}
 <section class="page wrap" id="p-galeria" data-p="galeria">
 <div class="ph"><h2 class="es">Galería de Fotos</h2><h2 class="en">Photo Gallery</h2>
 <p class="es">Un vistazo a nuestro espacio y a las actividades de cada día.</p><p class="en">A look at our space and everyday activities.</p></div>
-<p class="note"><span class="es">Imágenes de prueba; se reemplazarán con fotos reales.</span><span class="en">Test images; they will be replaced with real photos.</span></p>
+
 <div class="car"><button class="arr l" id="gp" aria-label="Anterior / Previous"><svg class="i" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
 <div class="track" id="track"></div>
 <button class="arr r" id="gn" aria-label="Siguiente / Next"><svg class="i" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
@@ -567,7 +567,7 @@ const svcHTML=svc.map(s=>`<div class="card feat"><span class="ic" style="backgro
 document.getElementById('svc').innerHTML=svcHTML;document.getElementById('svc2').innerHTML=svcHTML;
 
 // GALLERY: to add real photos, upload the file and add a line: ["file.jpg","Spanish caption","English caption"]
-const photos=[["kids.jpg","¡Nuestros amiguitos!","Our little friends!"],["outdoor.svg","Juego al aire libre","Outdoor play"],["storytime.svg","Hora del cuento","Story time"],["crafts.svg","Manualidades","Arts & crafts"],["meals.svg","Hora de comer","Meal time"],["music.svg","Música y baile","Music & dance"],["nap.svg","Hora de la siesta","Nap time"],["logo.jpg","Bienvenidos a casa","Welcome home"]];
+const photos=[["photos/salon-principal.jpg","Nuestro salón principal","Our main classroom"],["photos/cocina-y-juego.jpg","Área de cocina y juego","Kitchen & play area"],["photos/salon-de-aprendizaje.jpg","Salón de aprendizaje y motricidad fina","Learning room & fine motor center"],["photos/manipulativos.jpg","Manipulativos y bloques","Manipulatives & blocks"],["photos/ciencias-sociales.jpg","Ciencias sociales y juego imaginativo","Social studies & pretend play"],["photos/cuarto-de-bebes.jpg","Cuarto de bebés","Baby's room"]];
 const track=document.getElementById('track'),dots=document.getElementById('dots'),thumbs=document.getElementById('thumbs');
 const cap=p=>`<span class="es">${p[1]}</span><span class="en">${p[2]}</span>`;
 track.innerHTML=photos.map((p,i)=>`<figure class="slide"><button data-i="${i}" aria-label="${p[2]}"><img src="${p[0]}" alt="${p[2]}" loading="lazy"></button><figcaption>${cap(p)}</figcaption></figure>`).join('');
