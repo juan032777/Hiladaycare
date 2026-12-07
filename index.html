@@ -647,10 +647,10 @@ if(v('hp'))return;
 const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.style.opacity=.6;ok.classList.remove('on');err.classList.remove('on');pend.classList.remove('on');
 const fd=v('sd')?v('sd').replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$2/$3/$1'):'';
 const fields=[["Nombre del padre o madre",v('pn')],["Teléfono",v('ph')],["Correo electrónico",v('em')],["Nombre del niño",v('cn')],["Edad del niño",v('ca')],["Fecha de inicio",fd],["Le interesa",v('ty').split(' / ')[0]],["Mensaje",v('ms')]];
-const data={_subject:"Nuevo mensaje del sitio web: "+v('ty').split(' / ')[0]+" – "+v('pn'),_template:"box",_captcha:"false"};
+const data={access_key:"d5e716e7-11cf-4080-8d79-dbadff379ee9",subject:"Nuevo mensaje del sitio web: "+v('ty').split(' / ')[0]+" – "+v('pn'),from_name:"Sitio web Hilaria's Home Day Care"};
 for(const [k,val] of fields)data[k]=val||'Sin respuesta';
-if(v('em'))data._replyto=v('em');
-try{const r=await fetch('https://formsubmit.co/ajax/hilaromero123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+if(v('em'))data.replyto=v('em');
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
 const j=await r.json().catch(()=>({}));
 if(r.ok&&String(j.success)!=='false'){form.reset();ok.classList.add('on');ok.focus()}else if(/activ/i.test(j.message||'')){pend.classList.add('on');pend.focus()}else throw 0}
 catch(x){err.classList.add('on');err.focus()}
