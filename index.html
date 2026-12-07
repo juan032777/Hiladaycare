@@ -641,7 +641,6 @@ document.getElementById('l-es').onclick=()=>setLang('es');document.getElementByI
 try{const s=localStorage.getItem('hlang');if(s)setLang(s)}catch(e){}
 
 const form=document.getElementById('f'),ok=document.getElementById('ok'),err=document.getElementById('err'),pend=document.getElementById('pend');
-if(/[?&]sent=1/.test(location.search)){ok.classList.add('on');history.replaceState(null,'',location.pathname+location.hash)}
 form.addEventListener('submit',async e=>{e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
 if(v('hp'))return;
@@ -654,7 +653,7 @@ if(v('em'))data._replyto=v('em');
 try{const r=await fetch('https://formsubmit.co/ajax/hilaromero123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
 const j=await r.json().catch(()=>({}));
 if(r.ok&&String(j.success)!=='false'){form.reset();ok.classList.add('on');ok.focus()}else if(/activ/i.test(j.message||'')){pend.classList.add('on');pend.focus()}else throw ('HTTP '+r.status+': '+(j.message||JSON.stringify(j)))}
-catch(x){if(x instanceof TypeError){const f2=document.createElement('form');f2.method='POST';f2.action='https://formsubmit.co/hilaromero123@gmail.com';data._next=location.origin+'/?sent=1#inscripcion';for(const k in data){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f2.appendChild(i)}document.body.appendChild(f2);f2.submit();return}document.getElementById('errd').textContent='Info: '+(typeof x==='string'?x:(x&&x.message)||x);err.classList.add('on');err.focus()}
+catch(x){document.getElementById('errd').textContent='Info: '+(typeof x==='string'?x:(x&&x.message)||x);err.classList.add('on');err.focus()}
 finally{btn.disabled=false;btn.style.opacity=''}});
 }
 </script>
