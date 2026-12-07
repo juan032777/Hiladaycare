@@ -445,7 +445,7 @@ form textarea{min-height:100px;resize:vertical}
 <div style="margin-top:18px"><button class="btn" type="submit"><svg class="i"><use href="#mail"/></svg><span class="es">Enviar mensaje</span><span class="en">Send message</span></button></div>
 <div class="ok" id="ok" role="status" tabindex="-1"><b class="es">¡Gracias! Su mensaje fue enviado.</b><b class="en">Thank you! Your message was sent.</b> <span class="es">Hilaria se comunicará con usted pronto.</span><span class="en">Hilaria will contact you soon.</span></div>
 <div class="ok pend" id="pend" role="status" tabindex="-1"><b class="es">El formulario se está activando.</b><b class="en">The form is being activated.</b> <span class="es">Su mensaje aún no se pudo entregar. Por favor llame o mande un texto al (224) 321-8455.</span><span class="en">Your message could not be delivered yet. Please call or text (224) 321-8455.</span></div>
-<div class="ok err" id="err" role="alert" tabindex="-1"><b class="es">No se pudo enviar.</b><b class="en">It couldn't be sent.</b> <span class="es">Por favor llame o mande un texto al (224) 321-8455, o escriba a hilaromero123@gmail.com.</span><span class="en">Please call or text (224) 321-8455, or email hilaromero123@gmail.com.</span></div>
+<div class="ok err" id="err" role="alert" tabindex="-1"><b class="es">No se pudo enviar.</b><b class="en">It couldn't be sent.</b> <span class="es">Por favor llame o mande un texto al (224) 321-8455, o escriba a hilaromero123@gmail.com.</span><span class="en">Please call or text (224) 321-8455, or email hilaromero123@gmail.com.</span><small id="errd" style="display:block;margin-top:8px;opacity:.7;font-size:.8rem;word-break:break-word"></small></div>
 </form>
 <div class="card contact">
 <h3 class="es">Contáctenos</h3><h3 class="en">Contact Us</h3>
@@ -652,8 +652,8 @@ for(const [k,val] of fields)data[k]=val||'Sin respuesta';
 if(v('em'))data._replyto=v('em');
 try{const r=await fetch('https://formsubmit.co/ajax/hilaromero123@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
 const j=await r.json().catch(()=>({}));
-if(r.ok&&String(j.success)!=='false'){form.reset();ok.classList.add('on');ok.focus()}else if(/activ/i.test(j.message||'')){pend.classList.add('on');pend.focus()}else throw 0}
-catch(x){err.classList.add('on');err.focus()}
+if(r.ok&&String(j.success)!=='false'){form.reset();ok.classList.add('on');ok.focus()}else if(/activ/i.test(j.message||'')){pend.classList.add('on');pend.focus()}else throw ('HTTP '+r.status+': '+(j.message||JSON.stringify(j)))}
+catch(x){document.getElementById('errd').textContent='Info: '+(typeof x==='string'?x:(x&&x.message)||x);err.classList.add('on');err.focus()}
 finally{btn.disabled=false;btn.style.opacity=''}});
 }
 </script>
